@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>期末成績計算器</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+    }
+    input {
+      width: 100px;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>期末成績計算器</h2>
+
+    <div class="row">
+      <label>第一段：</label>
+      <input type="number" id="p1" placeholder="0-100" />
+    </div>
+    <div class="row">
+      <label>第二段：</label>
+      <input type="number" id="p2" placeholder="0-100" />
+    </div>
+    <div class="row">
+      <label>第三段：</label>
+      <input type="number" id="p3" placeholder="0-100" />
+    </div>
+    <div class="row">
+      <label>平時：</label>
+      <input type="number" id="usual" placeholder="0-100" />
+    </div>
+    <div class="row">
+      <label>段考：</label>
+      <input type="number" id="exam" placeholder="0-100" />
+    </div>
+
+    <button onclick="calculate()">計算期末成績</button>
+
+    <div class="result" id="result">請輸入成績</div>
+  </div>
+
+  <script>
+    function calculate() {
+      const p1 = parseFloat(document.getElementById('p1').value) || 0;
+      const p2 = parseFloat(document.getElementById('p2').value) || 0;
+      const p3 = parseFloat(document.getElementById('p3').value) || 0;
+      const usual = parseFloat(document.getElementById('usual').value) || 0;
+      const exam = parseFloat(document.getElementById('exam').value) || 0;
+
+      // 三段加權 30% 30% 40%
+      const stage = p1 * 0.3 + p2 * 0.3 + p3 * 0.4;
+
+      // 平時與段考加權 60% 40%
+      const final = stage * 0.6 + exam * 0.4;
+
+      document.getElementById('result').innerText = `你的期末成績：${final.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
